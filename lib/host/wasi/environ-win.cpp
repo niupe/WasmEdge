@@ -19,8 +19,7 @@ WasiExpect<void> Environ::procRaise(__wasi_signal_t Signal) const noexcept {
   int SysSignal;
   switch (Signal) {
   case __WASI_SIGNAL_NONE:
-    SysSignal = 0;
-    break;
+    return {};
   case __WASI_SIGNAL_INT:
     SysSignal = SIGINT;
     break;
